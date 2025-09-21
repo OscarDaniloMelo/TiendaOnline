@@ -1,0 +1,17 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <div class="ion-padding-top">
+    <ion-input label="Email" type="email" [(ngModel)]="email" required autocapitalize="off"
+      autocomplete="email"></ion-input>
+
+    <ion-input label="Contraseña" type="password" [(ngModel)]="password" required autocapitalize="off"
+      autocomplete="current-password"></ion-input>
+    <ion-button expand="full" class="ion-margin-top" (click)="onLogin()">
+      Iniciar Sesión
+    </ion-button>
+  </div>
+</ion-content>
