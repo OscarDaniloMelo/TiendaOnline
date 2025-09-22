@@ -1,7 +1,7 @@
 import { Component, EnvironmentInjector, inject } from '@angular/core';
 import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { triangle, ellipse, square } from 'ionicons/icons';
+import { shirtOutline, cartOutline, personOutline } from 'ionicons/icons'; // Importa los nuevos íconos
 
 @Component({
   selector: 'app-tabs',
@@ -11,9 +11,8 @@ import { triangle, ellipse, square } from 'ionicons/icons';
   imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel],
 })
 export class TabsPage {
-  public environmentInjector = inject(EnvironmentInjector);
-
   constructor() {
-    addIcons({ triangle, ellipse, square });
+    // Agrega los íconos a la biblioteca de Ionic
+    addIcons({ shirtOutline, cartOutline, personOutline });
   }
 }
