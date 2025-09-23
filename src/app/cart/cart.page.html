@@ -31,6 +31,15 @@
     </div>
   </ng-container>
 
+  <ng-container *ngIf="cartItems$ | async as cartItems">
+    <div class="ion-padding" *ngIf="cartItems.length > 0">
+      <ion-button expand="full" color="success" class="ion-margin-top" (click)="checkout()">
+        Pagar
+      </ion-button>
+    </div>
+  </ng-container>
+
+
   <ng-template #emptyCart>
     <div class="ion-padding ion-text-center">
       <p>Tu carrito de compras está vacío.</p>

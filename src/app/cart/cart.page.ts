@@ -36,4 +36,12 @@ export class CartPage implements OnInit {
   clearCart() {
     this.cartService.clearCart();
   }
+
+  checkout() {
+    // Aquí iría la lógica para procesar el pago.
+    // Por ahora, solo vaciaremos el carrito.
+    this.cartService.clearCart();
+    console.log('Compra finalizada. Carrito vaciado.');
+  }
+
 }

@@ -5,15 +5,24 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <ion-list>
-    <ion-item *ngFor="let product of products">
-      <ion-label>
-        <h2>{{ product.name }}</h2>
-        <p>Precio: ${{ product.price.toFixed(2) }}</p>
-      </ion-label>
-      <ion-button slot="end" (click)="addProductToCart(product)">
-        Agregar al carrito
-      </ion-button>
-    </ion-item>
-  </ion-list>
+  <div *ngIf="products$ | async; else loading">
+    <ion-list>
+      <ion-item *ngFor="let product of (products$ | async)">
+        <ion-label>
+          <h2>{{ product.title }}</h2>
+          <p>${{ product.price }}</p>
+        </ion-label>
+        <ion-button slot="end" (click)="addProductToCart(product)">
+          Agregar al carrito
+        </ion-button>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <ng-template #loading>
+    <div class="ion-text-center ion-padding-top">
+      <ion-spinner></ion-spinner>
+      <p>Cargando productos...</p>
+    </div>
+  </ng-template>
 </ion-content>
